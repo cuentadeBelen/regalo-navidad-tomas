@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f3e9dc">
+    <meta name="description" content="Navidad de Tomás: una pequeña aventura para cuidar a tu nueva mascota.">
+    <title>Navidad de Tomás</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
+
+    <script src="script.js" type="module" defer></script>
+</head>
+
+<body>
+<main id="game-root">
+
+    <!-- 1. INTRODUCCIÓN -->
+    <section id="screen-intro" class="screen screen-intro active">
+        <div class="intro-decoration intro-decoration-left">✦</div>
+        <div class="intro-decoration intro-decoration-right">❄</div>
+
+        <div class="intro-card">
+            <div class="intro-emblem">🎄</div>
+            <p class="eyebrow">UNA PEQUEÑA SORPRESA NAVIDEÑA</p>
+            <h1 id="intro-title">Navidad de Tomás</h1>
+            <p class="intro-description">
+                Hay algo esperándote esta Navidad.<br>
+                Pero antes, queremos saber cómo te llamas.
+            </p>
+
+            <form id="player-name-form" autocomplete="off">
+                <label for="player-name-input">¿Cómo te llamas?</label>
+                <input id="player-name-input" name="playerName"
+                    type="text" maxlength="24"
+                    placeholder="Escribe tu nombre..." required>
+                <p id="player-name-error" class="form-error"></p>
+                <button class="primary-button" type="submit">
+                    Continuar →
+                </button>
+            </form>
+            <p class="intro-footer">Hecho con cariño ♡</p>
+        </div>
+    </section>
+
+    <!-- 2. PUERTA Y TRES GOLPES -->
+    <section id="screen-door" class="screen screen-door">
+        <div class="door-scene">
+            <div class="door-light"></div>
+            <div id="front-door" class="front-door">
+                <div class="door-frame">
+                    <div class="door-panel door-panel-top"></div>
+                    <div class="door-panel door-panel-bottom"></div>
+                    <div class="door-handle"></div>
+                    <div class="door-knocker">✧</div>
+                </div>
+            </div>
+            <div id="door-knock-caption" class="door-caption">
+                <span>toc...</span>
+            </div>
+        </div>
+        <audio id="sound-door-knock" preload="auto"></audio>
+    </section>
+
+    <!-- 3. TUTORIAL DEL TELÉFONO -->
+    <section id="screen-phone-tutorial" class="screen screen-tutorial">
+        <div class="tutorial-backdrop"></div>
+        <div class="tutorial-card">
+            <div id="phone-tutorial-step" class="tutorial-step-indicator">
+                PASO 1 DE 3
+            </div>
+            <div class="tutorial-icon">📱</div>
+            <h2 id="phone-tutorial-title">Tu teléfono</h2>
+            <p id="phone-tutorial-text">
+                Desde aquí podrás comprar comida, ropa y muebles
+                para tu gatito. También recibirás avisos y mensajes.
+            </p>
+            <div class="tutorial-actions">
+                <button id="phone-tutorial-skip" class="text-button" type="button">
+                    Saltar tutorial
+                </button>
+                <button id="phone-tutorial-next" class="primary-button" type="button">
+                    Siguiente →
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. REGALO Y CARTA -->
+    <section id="screen-gift" class="screen screen-gift">
+        <div class="gift-room">
+            <p class="gift-room-label">ALGUIEN DEJÓ ALGO PARA TI</p>
+
+            <button id="letter-object" class="letter-object" type="button">
+                <span class="letter-object-seal">♡</span>
+                <span class="letter-object-caption">Una carta para ti</span>
+            </button>
+
+            <div id="gift-object" class="gift-object gift-locked">
+                <div class="gift-box">
+                    <div class="gift-box-body"></div>
+                    <div class="gift-box-lid"></div>
+                    <div class="gift-ribbon-vertical"></div>
+                    <div class="gift-ribbon-horizontal"></div>
+                    <div class="gift-bow">
+                        <span></span><span></span>
+                    </div>
+                </div>
+                <p id="gift-caption">Tu regalo te espera...</p>
+            </div>
+        </div>
+
+        <div id="letter-modal" class="modal-overlay" aria-hidden="true">
+            <article class="letter-paper" role="dialog" aria-modal="true">
+                <button id="letter-close" class="modal-close"
+                    type="button" aria-label="Cerrar carta">×</button>
+
+                <div class="letter-paper-inner">
+                    <p class="letter-date">Una pequeña carta navideña</p>
+
+                    <h2>
+                        Feliz navidad,
+                        <span data-player-name>...</span> &lt;3
+                    </h2>
+
+                    <p>
+                        Lamento no haber estado contigo presente y osea-
+                        físicamente, porque bueno, cosas obvias, pero que
+                        sepas que espero y la hayas pasado bien y hayas
+                        disfrutado con tu familia.
+                    </p>
+
+                    <p>
+                        Como espero que todos ya te hayan dado tu regalo,
+                        aquí te dejo mi regalo, espero te guste..
+                        dijiste que querías una mascota, ¿no?
+                    </p>
+
+                    <p class="letter-signature">Con cariño, Belen 💕</p>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- 5. HUEVO Y NACIMIENTO -->
+    <section id="screen-egg" class="screen screen-egg">
+        <div class="egg-scene">
+            <p class="eyebrow">UN NUEVO COMIENZO</p>
+            <h2 id="egg-title">¿Qué habrá dentro?</h2>
+            <p id="egg-instruction">Toca el huevo para descubrirlo.</p>
+
+            <button id="egg-model-button" class="egg-model-button"
+                type="button" aria-label="Tocar el huevo">
+
+                <div id="egg-3d-container"
+                    class="model-container egg-model-container"
+                    data-model-src="assets/huevo/normal_chicken_egg_openable.glb">
+                    <div class="model-loading">Preparando tu sorpresa...</div>
+                </div>
+
+                <div id="egg-crack-layer" class="egg-crack-layer">
+                    <span class="egg-crack egg-crack-1"></span>
+                    <span class="egg-crack egg-crack-2"></span>
+                    <span class="egg-crack egg-crack-3"></span>
+                    <span class="egg-crack egg-crack-4"></span>
+                </div>
+            </button>
+
+            <p id="egg-progress" class="egg-progress">0 / 4</p>
+        </div>
+        <audio id="sound-egg-crack" preload="auto"></audio>
+    </section>
+
+    <!-- 6. NOMBRE DEL GATO -->
+    <section id="screen-cat-name" class="screen screen-cat-name">
+        <div class="cat-name-card">
+            <div id="newborn-cat-preview"
+                class="newborn-cat-preview model-container"
+              data-model-src="assets/Nacido/gato_siames_lowpoly_rig.glb"
+             class="model-loading">Tu gatito está llegando...</div>
+            </div>
+
+            <p class="eyebrow">¡HA LLEGADO UN NUEVO AMIGO!</p>
+            <h2 id="cat-name-title">Ponle nombre a tu gato</h2>
+            <p>Este nombre lo acompañará en toda su aventura.</p>
+
+            <form id="cat-name-form" autocomplete="off">
+                <label for="cat-name-input">Nombre de tu gatito</label>
+                <input id="cat-name-input" name="catName"
+                    type="text" maxlength="20"
+                    placeholder="¿Cómo lo llamarás?" required>
+                <p id="cat-name-error" class="form-error"></p>
+                <button class="primary-button" type="submit">
+                    ¡Conocer a mi gatito!
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- 7. TUTORIAL GENERAL -->
+    <section id="screen-game-tutorial" class="screen screen-tutorial">
+        <div class="tutorial-backdrop"></div>
+        <div class="tutorial-card game-tutorial-card">
+            <div id="game-tutorial-step" class="tutorial-step-indicator">
+                PASO 1 DE 6
+            </div>
+            <div id="game-tutorial-icon" class="tutorial-icon">🐾</div>
+            <h2 id="game-tutorial-title">¡A cuidar a tu gatito!</h2>
+            <p id="game-tutorial-text">
+                Tu gatito necesita comida, higiene, descanso y mucho cariño.
+            </p>
+            <div id="game-tutorial-demo" class="tutorial-demo"></div>
+            <div class="tutorial-actions">
+                <button id="game-tutorial-back" class="text-button" type="button">
+                    Atrás
+                </button>
+                <button id="game-tutorial-next" class="primary-button" type="button">
+                    Siguiente →
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. JUEGO PRINCIPAL -->
+    <section id="screen-game" class="screen screen-game">
+
+        <header class="game-topbar">
+            <div class="player-chip">
+                <span class="player-avatar">👤</span>
+                <span id="hud-player-name">Jugador</span>
+            </div>
+
+            <div class="topbar-stats">
+                <div class="money-display">
+                    <span>🪙</span>
+                    <strong id="hud-money">$20.000</strong>
+                </div>
+                <div class="level-display">
+                    <span>⭐</span>
+                    <span>Nv. <strong id="hud-level">1</strong></span>
+                    <span id="hud-xp">0/100 XP</span>
+                </div>
+            </div>
+
+            <button id="phone-open-button"
+                class="topbar-icon-button phone-open-button"
+                type="button" aria-label="Abrir teléfono">
+                <span>📱</span>
+                <i id="phone-unread-dot" class="notification-dot hidden"></i>
+            </button>
+        </header>
+
+        <!-- NECESIDADES -->
+        <section class="needs-panel" aria-label="Necesidades del gato">
+            <div class="need-item" data-need="hunger">
+                <div class="need-icon">🍗</div>
+                <div class="need-info">
+                    <span>Hambre</span>
+                    <div class="need-track">
+                        <div id="need-hunger-fill" class="need-fill"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="need-item" data-need="hygiene">
+                <div class="need-icon">🫧</div>
+                <div class="need-info">
+                    <span>Higiene</span>
+                    <div class="need-track">
+                        <div id="need-hygiene-fill" class="need-fill"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="need-item" data-need="sleep">
+                <div class="need-icon">🌙</div>
+                <div class="need-info">
+                    <span>Sueño</span>
+                    <div class="need-track">
+                        <div id="need-sleep-fill" class="need-fill"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="cat-status-line">
+            <span id="hud-cat-name">Tu gatito</span>
+            <span id="hud-cat-age">Edad: 0 días</span>
+            <span id="hud-game-day">Día 1</span>
+        </div>
+
+        <!-- ESCENARIOS -->
+        <div id="world-container" class="world-container">
+
+            <!-- HABITACIÓN PRINCIPAL -->
+            <section id="scene-home"
+                class="game-scene active"
+                data-scene="home"
+                aria-label="Habitación principal">
+                <div class="home-placeholder">
+                    <div class="home-window"></div>
+                    <div class="home-plant">🪴</div>
+                    <p class="scene-hint">
+                        Tu gatito está aquí. ¡Puedes acariciarlo!
+                    </p>
+                </div>
+            </section>
+
+            <!-- COCINA -->
+            <section id="scene-kitchen"
+                class="game-scene"
+                data-scene="kitchen"
+                aria-label="Habitación cocina">
+
+                <img src="assets/Habitacion-Cocina/habitacion-cocina.png"
+                    alt="Escenario de la cocina"
+                    class="scene-background" draggable="false">
+
+                <button id="furniture-refrigerator"
+                    class="furniture-hitbox furniture-refrigerator"
+                    type="button"
+                    aria-label="Abrir refrigerador y servir agua"
+                    data-furniture="refrigerator">
+                    <img src="assets/Habitacion-Cocina/mueble-Refrigerador.png"
+                        alt="" draggable="false">
+                </button>
+
+                <button id="furniture-counter"
+                    class="furniture-hitbox furniture-counter"
+                    type="button"
+                    aria-label="Tomar comida de la encimera"
+                    data-furniture="counter">
+                    <img src="assets/Habitacion-Cocina/mueble-encimera.png"
+                        alt="" draggable="false">
+                </button>
+            </section>
+
+            <!-- HIGIENE -->
+            <section id="scene-hygiene"
+                class="game-scene"
+                data-scene="hygiene"
+                aria-label="Habitación de higiene">
+
+                <img src="assets/Habitacion-Higiene/Higiene-habitacion.png"
+                    alt="Escenario de higiene"
+                    class="scene-background" draggable="false">
+
+                <button id="furniture-bathtub"
+                    class="furniture-hitbox furniture-bathtub"
+                    type="button"
+                    aria-label="Bañar al gato"
+                    data-furniture="bathtub">
+                    <img src="assets/Habitacion-Higiene/mueble-bañera.png"
+                        alt="" draggable="false">
+                </button>
+
+                <button id="furniture-litter"
+                    class="furniture-hitbox furniture-litter"
+                    type="button"
+                    aria-label="Usar caja de arena"
+                    data-furniture="litter">
+                    <img src="assets/Habitacion-Higiene/mueble-CajaDeArena.png"
+                        alt="" draggable="false">
+                </button>
+            </section>
+
+            <!-- DORMITORIO -->
+            <section id="scene-bedroom"
+                class="game-scene"
+                data-scene="bedroom"
+                aria-label="Habitación dormitorio">
+
+                <img src="assets/Habitacion-Dormitorio/habitacion-dormitorio.png"
+                    alt="Escenario del dormitorio"
+                    class="scene-background" draggable="false">
+
+                <button id="furniture-bed"
+                    class="furniture-hitbox furniture-bed"
+                    type="button"
+                    aria-label="Dormir en la cama"
+                    data-furniture="bed">
+                    <img src="assets/Habitacion-Dormitorio/mueble-cama.png"
+                        alt="" draggable="false">
+                </button>
+
+                <button id="furniture-wardrobe"
+                    class="furniture-hitbox furniture-wardrobe"
+                    type="button"
+                    aria-label="Abrir armario y vestir al gato"
+                    data-furniture="wardrobe">
+                    <img src="assets/Habitacion-Dormitorio/mueble-armario.png"
+                        alt="" draggable="false">
+                </button>
+            </section>
+                        <!-- PASEO -->
+            <section id="scene-walk" class="game-scene scene-walk"
+                data-scene="walk" aria-label="Paseo">
+
+                <img id="walk-background"
+                    class="scene-background"
+                    src="assets/escenario-paseos/paseo-primavera.jpg"
+                    alt="Escenario del paseo"
+                    draggable="false">
+
+                <button id="walk-back-home"
+                    class="walk-home-button" type="button">
+                    ← Volver a casa
+                </button>
+
+                <button id="walk-next-area"
+                    class="walk-next-button"
+                    type="button"
+                    aria-label="Caminar hacia el lago">
+                    →
+                </button>
+
+                <div id="walk-cat-anchor"
+                    class="walk-cat-anchor"
+                    aria-hidden="true"></div>
+            </section>
+
+            <!-- GATO 3D -->
+           <div id="cat-3d-container"
+              class="model-container cat-model-container"
+              data-model-src="assets/Nacido/gato_siames_lowpoly_rig.glb">
+                </div>
+                </div>
+
+                <div id="cat-action-indicator"
+                    class="cat-action-indicator"
+                    aria-live="polite"></div>
+            </div>
+
+            <!-- BLOQUEO DURANTE ACCIONES -->
+            <div id="action-lock-overlay"
+                class="action-lock-overlay hidden"
+                aria-live="polite">
+
+                <div class="action-lock-card">
+                    <span id="action-lock-icon">🐾</span>
+                    <p id="action-lock-text">Tu gatito está ocupado...</p>
+                    <div class="action-lock-progress">
+                        <div id="action-lock-progress-fill"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- NAVEGACIÓN -->
+        <nav class="main-navigation" aria-label="Acciones principales">
+
+            <button id="nav-kitchen"
+                class="nav-button"
+                type="button"
+                data-go-scene="kitchen">
+                <span class="nav-icon">🍽️</span>
+                <span>Cocina</span>
+            </button>
+
+            <button id="nav-hygiene"
+                class="nav-button"
+                type="button"
+                data-go-scene="hygiene">
+                <span class="nav-icon">🛁</span>
+                <span>Higiene</span>
+            </button>
+
+            <button id="nav-bedroom"
+                class="nav-button"
+                type="button"
+                data-go-scene="bedroom">
+                <span class="nav-icon">🛏️</span>
+                <span>Dormitorio</span>
+            </button>
+
+            <button id="nav-more"
+                class="nav-button nav-more-button"
+                type="button"
+                aria-expanded="false"
+                aria-controls="more-menu">
+                <span class="nav-icon">•••</span>
+                <span>Más</span>
+            </button>
+        </nav>
+
+        <!-- MENÚ DE TRES PUNTOS -->
+        <div id="more-menu" class="more-menu hidden">
+            <button id="nav-walk" type="button">
+                <span>🐾</span> Paseo
+            </button>
+
+            <button id="nav-supplies" type="button">
+                <span>🎒</span> Suministros
+            </button>
+
+            <button id="nav-save" type="button">
+                <span>💾</span> Guardar progreso
+            </button>
+        </div>
+
+        <!-- ACARICIAR -->
+        <div id="petting-interaction"
+            class="petting-interaction"
+            aria-label="Mantén pulsado sobre tu gato para acariciarlo">
+        </div>
+    </section>
+
+    <!-- 9. TELÉFONO -->
+    <section id="phone-overlay"
+        class="overlay-screen hidden"
+        aria-hidden="true">
+
+        <div class="phone-shell">
+            <div class="phone-notch"></div>
+
+            <header class="phone-header">
+                <div>
+                    <p class="phone-small-label">TU TELÉFONO</p>
+                    <h2 id="phone-screen-title">Aplicaciones</h2>
+                </div>
+
+                <button id="phone-close-button"
+                    class="modal-close"
+                    type="button"
+                    aria-label="Cerrar teléfono">
+                    ×
+                </button>
+            </header>
+
+            <!-- PANTALLA PRINCIPAL DEL TELÉFONO -->
+            <div id="phone-home" class="phone-page active">
+
+                <div class="phone-clock">
+                    <strong id="phone-clock-time">12:00</strong>
+                    <span id="phone-clock-date">Día de juego 1</span>
+                </div>
+
+                <div class="phone-app-grid">
+
+                    <button class="phone-app"
+                        type="button"
+                        data-open-app="shop">
+                        <span class="phone-app-icon app-shop">🛍️</span>
+                        <span>Tienda</span>
+                    </button>
+
+                    <button class="phone-app"
+                        type="button"
+                        data-open-app="messages">
+                        <span class="phone-app-icon app-messages">💬</span>
+                        <span>Mensajes y notificaciones</span>
+                        <i id="messages-app-dot"
+                            class="notification-dot hidden"></i>
+                    </button>
+
+                    <button class="phone-app"
+                        type="button"
+                        data-open-app="weather">
+                        <span class="phone-app-icon app-weather">🌤️</span>
+                        <span>Hora y clima</span>
+                    </button>
+
+                </div>
+
+                <div class="phone-bottom-note">
+                    Un pequeño mundo en tu bolsillo ♡
+                </div>
+            </div>
+
+            <!-- TIENDA -->
+            <div id="phone-shop" class="phone-page">
+
+                <button class="phone-back-button"
+                    type="button" data-phone-back>
+                    ← Aplicaciones
+                </button>
+
+                <h3>La tiendita</h3>
+                <p class="phone-page-description">
+                    Todo lo que tu gatito necesita.
+                </p>
+
+                <div class="shop-category-grid">
+
+                    <button class="shop-category"
+                        type="button"
+                        data-shop-category="food">
+                        <span>🥫</span>
+                        <strong>Comida</strong>
+                    </button>
+
+                    <button class="shop-category"
+                        type="button"
+                        data-shop-category="clothes">
+                        <span>👕</span>
+                        <strong>Ropa y accesorios</strong>
+                    </button>
+
+                    <button class="shop-category"
+                        type="button"
+                        data-shop-category="furniture">
+                        <span>🪑</span>
+                        <strong>Muebles</strong>
+                    </button>
+
+                </div>
+
+                <div id="shop-products" class="shop-products">
+                    <p class="empty-state">
+                        Elige una categoría para ver los productos.
+                    </p>
+                </div>
+            </div>
+
+            <!-- MENSAJES Y NOTIFICACIONES -->
+            <div id="phone-messages" class="phone-page">
+
+                <button class="phone-back-button"
+                    type="button" data-phone-back>
+                    ← Aplicaciones
+                </button>
+
+                <div class="messages-contact-heading">
+                    <div class="contact-avatar">B</div>
+
+                    <div class="contact-name-wrap">
+                        <h3 id="messages-contact-name">Belen</h3>
+                        <span>Contacto</span>
+                    </div>
+
+                    <button id="edit-contact-name"
+                        class="edit-contact-button"
+                        type="button"
+                        aria-label="Editar nombre del contacto">
+                        ✎
+                    </button>
+                </div>
+
+                <div id="contact-name-editor"
+                    class="contact-name-editor hidden">
+
+                    <label for="contact-name-input">
+                        Nombre del contacto
+                    </label>
+
+                    <div class="inline-form">
+                        <input id="contact-name-input"
+                            type="text"
+                            maxlength="20"
+                            value="Belen">
+
+                        <button id="save-contact-name"
+                            type="button">
+                            Guardar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- PESTAÑAS -->
+                <div class="message-tabs"
+                    role="tablist"
+                    aria-label="Mensajes y notificaciones">
+
+                    <button id="tab-notifications"
+                        class="message-tab active"
+                        type="button"
+                        role="tab"
+                        aria-selected="true"
+                        data-message-tab="notifications">
+                        Avisos
+                        <i id="notification-tab-dot"
+                            class="notification-dot hidden"></i>
+                    </button>
+
+                    <button id="tab-chat"
+                        class="message-tab"
+                        type="button"
+                        role="tab"
+                        aria-selected="false"
+                        data-message-tab="chat">
+                        Mensajes
+                    </button>
+                </div>
+
+                <!-- AVISOS -->
+                <div id="notifications-list"
+                    class="message-content active">
+
+                    <div id="gift-notification"
+                        class="notification-card hidden">
+
+                        <span class="notification-card-icon">🎁</span>
+
+                        <div>
+                            <strong>Un regalo para ti</strong>
+                            <p>Han dejado un regalo en tu puerta.</p>
+                            <small>Ahora</small>
+                        </div>
+
+                        <button id="read-gift-notification"
+                            type="button"
+                            aria-label="Marcar como leído">
+                            ✓
+                        </button>
+                    </div>
+
+                    <div id="phone-notification-list"
+                        class="notification-list"></div>
+
+                    <p id="no-notifications"
+                        class="empty-state">
+                        No tienes avisos nuevos.
+                    </p>
+                </div>
+
+                <!-- CONVERSACIÓN -->
+                <div id="chat-content"
+                    class="message-content hidden">
+
+                    <div id="chat-messages-list"
+                        class="chat-messages-list">
+
+                        <p class="empty-state">
+                            Todavía no hay mensajes.
+                            ¡Quizás llegue uno pronto!
+                        </p>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- HORA Y CLIMA -->
+            <div id="phone-weather" class="phone-page">
+
+                <button class="phone-back-button"
+                    type="button" data-phone-back>
+                    ← Aplicaciones
+                </button>
+
+                <h3>Hora y clima</h3>
+
+                <div class="weather-card">
+                    <span id="weather-icon">☀️</span>
+                    <strong id="weather-time-label">Día</strong>
+                    <span id="weather-season-label">Primavera</span>
+                    <p id="weather-description">
+                        Un día tranquilo para salir a pasear.
+                    </p>
+                </div>
+
+                <p class="phone-page-description">
+                    Los paseos cambian según la estación
+                    y el momento del día.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 10. ARMARIO -->
+    <section id="wardrobe-modal"
+        class="modal-overlay hidden"
+        aria-hidden="true">
+
+        <article class="game-modal wardrobe-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="wardrobe-title">
+
+            <button class="modal-close"
+                type="button"
+                data-close-modal="wardrobe-modal"
+                aria-label="Cerrar">
+                ×
+            </button>
+
+            <p class="eyebrow">EL ARMARIO DE TU GATITO</p>
+            <h2 id="wardrobe-title">¿Cómo lo vestimos?</h2>
+
+            <div class="wardrobe-tabs">
+                <button class="wardrobe-tab active"
+                    type="button"
+                    data-wardrobe-tab="clothes">
+                    Ropa
+                </button>
+
+                <button class="wardrobe-tab"
+                    type="button"
+                    data-wardrobe-tab="accessories">
+                    Accesorios
+                </button>
+            </div>
+
+            <div id="wardrobe-items" class="wardrobe-items">
+                <p class="empty-state">
+                    Todavía no tienes objetos de esta categoría.
+                </p>
+            </div>
+
+            <div id="wardrobe-preview"
+                class="wardrobe-preview"></div>
+        </article>
+    </section>
+
+    <!-- 11. SUMINISTROS -->
+    <section id="supplies-modal"
+        class="modal-overlay hidden"
+        aria-hidden="true">
+
+        <article class="game-modal supplies-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="supplies-title">
+
+            <button class="modal-close"
+                type="button"
+                data-close-modal="supplies-modal"
+                aria-label="Cerrar">
+                ×
+            </button>
+
+            <p class="eyebrow">TU AVENTURA</p>
+            <h2 id="supplies-title">Suministros</h2>
+
+            <div class="supplies-profile">
+                <div class="supplies-cat-avatar">🐈</div>
+
+                <div>
+                    <strong id="supplies-cat-name">Tu gatito</strong>
+                    <span id="supplies-player-name">Jugador</span>
+                </div>
+            </div>
+
+            <div class="supplies-age-grid">
+                <div>
+                    <span>Días jugando</span>
+                    <strong id="supplies-days">1</strong>
+                </div>
+
+                <div>
+                    <span>Edad</span>
+                    <strong id="supplies-age">0 días</strong>
+                </div>
+
+                <div>
+                    <span>Nivel</span>
+                    <strong id="supplies-level">1</strong>
+                </div>
+            </div>
+
+            <h3>Tu inventario</h3>
+
+            <div id="supplies-inventory"
+                class="supplies-inventory">
+
+                <div class="inventory-row">
+                    <span>🥫 Comida normal</span>
+                    <strong id="inventory-normal-food">0</strong>
+                </div>
+
+                <div class="inventory-row">
+                    <span>✨ Comida dorada</span>
+                    <strong id="inventory-golden-food">0</strong>
+                </div>
+
+                <div class="inventory-row">
+                    <span>👕 Prendas</span>
+                    <strong id="inventory-clothes">0</strong>
+                </div>
+
+                <div class="inventory-row">
+                    <span>🕶️ Accesorios</span>
+                    <strong id="inventory-accessories">0</strong>
+                </div>
+
+                <div class="inventory-row">
+                    <span>🥣 Cuencos</span>
+                    <strong id="inventory-bowls">1</strong>
+                </div>
+            </div>
+        </article>
+    </section>
+
+    <!-- 12. AVISOS -->
+    <section id="notice-modal"
+        class="modal-overlay hidden"
+        aria-hidden="true">
+
+        <article class="game-modal notice-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="notice-title">
+
+            <div id="notice-icon" class="notice-icon">♡</div>
+            <h2 id="notice-title">Aviso</h2>
+            <p id="notice-message"></p>
+
+            <button id="notice-confirm"
+                class="primary-button"
+                type="button">
+                Entendido
+            </button>
+        </article>
+    </section>
+
+    <!-- GUARDAR -->
+    <section id="save-modal"
+        class="modal-overlay hidden"
+        aria-hidden="true">
+
+        <article class="game-modal notice-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="save-title">
+
+            <div class="notice-icon">💾</div>
+            <h2 id="save-title">Progreso guardado</h2>
+
+            <p>
+                Ahora cada vez que pongas el nombre de tu gato
+                y tu nombre, el progreso se mantendrá y volverás
+                a donde estabas antes de cerrar.
+            </p>
+
+            <button id="save-confirm"
+                class="primary-button"
+                type="button">
+                Entendido
+            </button>
+        </article>
+    </section>
+
+    <!-- FIN DEL JUEGO -->
+    <section id="screen-game-over"
+        class="screen screen-game-over">
+
+        <div class="game-over-card">
+            <div class="game-over-icon">🕯️</div>
+            <p class="eyebrow">FIN DE ESTA AVENTURA</p>
+
+            <h2 id="game-over-title">
+                Tu gatito se ha ido...
+            </h2>
+
+            <p>Has sido descuidado con el gato, gato murió X-X</p>
+
+            <button id="restart-game-button"
+                class="primary-button"
+                type="button">
+                Volver a empezar
+            </button>
+        </div>
+    </section>
+
+    <!-- SONIDOS -->
+    <audio id="sound-purr"
+        src="assets/sonidosGato/ronroneo.mp3"
+        preload="auto"></audio>
+
+    <audio id="sound-meow"
+        src="assets/sonidosGato/maullo.mp3"
+        preload="auto"></audio>
+
+    <audio id="sound-meow-insistent"
+        src="assets/sonidosGato/maullo-insistente.mp3"
+        preload="auto"></audio>
+
+    <!-- AVISOS ACCESIBLES -->
+    <div id="live-announcer"
+        class="visually-hidden"
+        aria-live="polite"
+        aria-atomic="true"></div>
+
+</main>
+</body>
+</html>

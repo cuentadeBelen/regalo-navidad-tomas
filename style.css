@@ -1,0 +1,3250 @@
+/* ============================================================
+   NAVIDAD DE TOMÁS
+   HOJA DE ESTILOS PRINCIPAL
+   Diseño navideño, acogedor e interactivo
+============================================================ */
+
+/* ============================================================
+   1. VARIABLES Y CONFIGURACIÓN GENERAL
+============================================================ */
+
+:root {
+    --cream: #f8f2e9;
+    --cream-dark: #eee4d6;
+    --paper: #fffdf9;
+
+    --green: #294c3d;
+    --green-dark: #19372c;
+    --green-light: #648773;
+
+    --red: #a94d4d;
+    --red-dark: #803737;
+    --red-light: #d58c83;
+
+    --gold: #c6a15c;
+    --gold-light: #ead5a4;
+
+    --brown: #735b49;
+    --brown-dark: #49372c;
+
+    --text: #39352f;
+    --text-soft: #82776c;
+
+    --white: #ffffff;
+    --black: #171717;
+
+    --shadow:
+        0 12px 35px rgba(57, 42, 29, 0.12);
+
+    --shadow-strong:
+        0 20px 60px rgba(35, 27, 20, 0.22);
+
+    --radius-small: 10px;
+    --radius-medium: 18px;
+    --radius-large: 28px;
+
+    --font-main: "DM Sans", sans-serif;
+    --font-title: "Playfair Display", serif;
+
+    --transition: 0.25s ease;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    min-height: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    overflow: hidden;
+    background: var(--cream);
+    color: var(--text);
+    font-family: var(--font-main);
+    -webkit-font-smoothing: antialiased;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+#game-root {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+/* ============================================================
+   2. PANTALLAS GENERALES
+============================================================ */
+
+.screen {
+    position: absolute;
+    inset: 0;
+    display: none;
+    width: 100%;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+.screen.active {
+    display: flex;
+}
+
+.screen-intro,
+.screen-door,
+.screen-gift,
+.screen-egg,
+.screen-cat-name,
+.screen-tutorial,
+.screen-game-over {
+    align-items: center;
+    justify-content: center;
+}
+
+/* ============================================================
+   3. BOTONES GENERALES
+============================================================ */
+
+.primary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    min-height: 50px;
+    padding: 13px 25px;
+
+    border-radius: 999px;
+
+    background: var(--green);
+    color: white;
+
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+
+    box-shadow: 0 5px 14px rgba(41, 76, 61, 0.2);
+
+    transition:
+        transform var(--transition),
+        background var(--transition),
+        box-shadow var(--transition);
+}
+
+.primary-button:hover {
+    background: var(--green-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(41, 76, 61, 0.25);
+}
+
+.primary-button:active {
+    transform: scale(0.97);
+}
+
+.text-button {
+    padding: 12px 16px;
+    background: transparent;
+    color: var(--text-soft);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.text-button:hover {
+    color: var(--green);
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+/* ============================================================
+   4. INTRODUCCIÓN
+============================================================ */
+
+.screen-intro {
+    background:
+        radial-gradient(circle at 15% 15%, rgba(255,255,255,.9), transparent 30%),
+        radial-gradient(circle at 85% 85%, rgba(226,205,166,.4), transparent 35%),
+        linear-gradient(135deg, #f9f3e9, #e9dfd1);
+}
+
+.intro-card {
+    position: relative;
+    z-index: 2;
+
+    width: min(440px, calc(100% - 35px));
+    padding: 50px 38px 35px;
+
+    text-align: center;
+
+    background: rgba(255, 253, 249, 0.92);
+    border: 1px solid rgba(198, 161, 92, 0.28);
+    border-radius: 30px;
+
+    box-shadow: var(--shadow-strong);
+
+    animation: intro-appear 0.8s ease both;
+}
+
+.intro-emblem {
+    display: grid;
+    place-items: center;
+
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 25px;
+
+    border-radius: 50%;
+    background: #edf1e8;
+
+    font-size: 35px;
+}
+
+.intro-card h1 {
+    margin: 15px 0;
+    color: var(--green-dark);
+    font-family: var(--font-title);
+    font-size: clamp(30px, 6vw, 43px);
+    line-height: 1.15;
+}
+
+.intro-description {
+    margin-bottom: 30px;
+    color: var(--text-soft);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+#player-name-form,
+#cat-name-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: left;
+}
+
+#player-name-form label,
+#cat-name-form label {
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+#player-name-input,
+#cat-name-input {
+    width: 100%;
+    height: 49px;
+    padding: 0 16px;
+
+    border: 1px solid #e2d8ca;
+    border-radius: 12px;
+
+    background: #fff;
+    color: var(--text);
+
+    transition: border var(--transition), box-shadow var(--transition);
+}
+
+#player-name-input:focus,
+#cat-name-input:focus {
+    border-color: var(--green-light);
+    box-shadow: 0 0 0 4px rgba(100, 135, 115, 0.1);
+    outline: none;
+}
+
+#player-name-form .primary-button,
+#cat-name-form .primary-button {
+    width: 100%;
+    margin-top: 8px;
+}
+
+.form-error {
+    min-height: 14px;
+    color: var(--red);
+    font-size: 11px;
+}
+
+.intro-footer {
+    margin-top: 28px;
+    color: #b3a28d;
+    font-family: var(--font-title);
+    font-size: 13px;
+    font-style: italic;
+}
+
+.intro-decoration {
+    position: absolute;
+    color: rgba(198, 161, 92, .45);
+    font-size: 65px;
+    animation: floating 4s ease-in-out infinite;
+}
+
+.intro-decoration-left {
+    top: 12%;
+    left: 12%;
+}
+
+.intro-decoration-right {
+    right: 12%;
+    bottom: 12%;
+    animation-delay: 1s;
+}
+
+/* ============================================================
+   5. PUERTA
+============================================================ */
+
+.screen-door {
+    background:
+        linear-gradient(rgba(32, 40, 34, .18), rgba(32, 40, 34, .45)),
+        linear-gradient(135deg, #b5a18c, #766552);
+}
+
+.door-scene {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 100%;
+}
+
+.door-light {
+    position: absolute;
+    bottom: 0;
+    width: 70%;
+    height: 40%;
+    background: radial-gradient(ellipse, rgba(255, 226, 164, .25), transparent 70%);
+}
+
+.front-door {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: min(330px, 75vw);
+    height: min(580px, 78vh);
+
+    padding: 13px;
+
+    background: #38291e;
+    border: 5px solid #2c2019;
+    border-radius: 5px 5px 0 0;
+
+    box-shadow: 0 25px 65px rgba(0, 0, 0, .3);
+}
+
+.door-frame {
+    position: relative;
+    width: 100%;
+    height: 100%;
+
+    background:
+        linear-gradient(90deg, rgba(0,0,0,.2), transparent 12%, transparent 88%, rgba(0,0,0,.2)),
+        linear-gradient(135deg, #8d6240, #5c3c27);
+
+    border: 4px solid #b58b5d;
+}
+
+.door-panel {
+    position: absolute;
+    left: 12%;
+    width: 76%;
+
+    border: 3px solid rgba(35, 20, 10, .35);
+    border-radius: 3px;
+
+    box-shadow: inset 0 0 25px rgba(0,0,0,.12);
+}
+
+.door-panel-top {
+    top: 7%;
+    height: 35%;
+}
+
+.door-panel-bottom {
+    bottom: 7%;
+    height: 39%;
+}
+
+.door-handle {
+    position: absolute;
+    top: 49%;
+    right: 9%;
+
+    width: 13px;
+    height: 13px;
+
+    border-radius: 50%;
+    background: linear-gradient(135deg, #f8d98e, #9d702e);
+
+    box-shadow: 0 2px 5px rgba(0,0,0,.35);
+}
+
+.door-knocker {
+    position: absolute;
+    top: 18%;
+    right: 8%;
+    color: var(--gold-light);
+    font-size: 22px;
+}
+
+.door-caption {
+    position: absolute;
+    bottom: 8%;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: max-content;
+    padding: 12px 23px;
+
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 999px;
+
+    background: rgba(25, 28, 24, .65);
+    color: white;
+
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-align: center;
+}
+
+/* ============================================================
+   6. TUTORIALES
+============================================================ */
+
+.screen-tutorial {
+    background:
+        radial-gradient(circle at center, rgba(255,255,255,.5), transparent 60%),
+        linear-gradient(135deg, #e7e9db, #d6dfd0);
+}
+
+.tutorial-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(34, 48, 39, .12);
+    backdrop-filter: blur(3px);
+}
+
+.tutorial-card {
+    position: relative;
+    z-index: 1;
+
+    width: min(430px, calc(100% - 32px));
+    padding: 36px 30px;
+
+    border: 1px solid rgba(198, 161, 92, .25);
+    border-radius: 25px;
+
+    background: var(--paper);
+    box-shadow: var(--shadow-strong);
+
+    text-align: center;
+    animation: modal-appear .4s ease;
+}
+
+.tutorial-step-indicator {
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.tutorial-icon {
+    display: grid;
+    place-items: center;
+
+    width: 78px;
+    height: 78px;
+    margin: 22px auto;
+
+    border-radius: 50%;
+    background: #edf2e9;
+
+    font-size: 38px;
+}
+
+.tutorial-card h2 {
+    margin-bottom: 13px;
+    color: var(--green-dark);
+    font-family: var(--font-title);
+    font-size: 29px;
+}
+
+.tutorial-card > p {
+    color: var(--text-soft);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.tutorial-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+.tutorial-actions .primary-button {
+    min-height: 43px;
+    padding: 10px 20px;
+}
+
+.tutorial-demo {
+    margin-top: 20px;
+}
+
+/* ============================================================
+   7. CARTA Y REGALO
+============================================================ */
+
+.screen-gift {
+    background:
+        radial-gradient(circle at 50% 20%, #fff8e8, transparent 50%),
+        linear-gradient(135deg, #e6ddce, #c9c2ae);
+}
+
+.gift-room {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 45px;
+
+    width: 100%;
+    height: 100%;
+    padding: 25px;
+}
+
+.gift-room-label {
+    color: var(--green);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.letter-object {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: 160px;
+    height: 115px;
+
+    background: #f3dfb7;
+    border: 1px solid #d3b980;
+    border-radius: 5px;
+
+    box-shadow: 0 10px 25px rgba(55, 41, 27, .15);
+
+    transform: rotate(-3deg);
+    transition: transform var(--transition);
+}
+
+.letter-object:hover {
+    transform: rotate(0deg) translateY(-5px);
+}
+
+.letter-object-seal {
+    display: grid;
+    place-items: center;
+
+    width: 29px;
+    height: 29px;
+    margin-bottom: 12px;
+
+    border-radius: 50%;
+    background: var(--red);
+    color: white;
+}
+
+.letter-object-caption {
+    color: #765e42;
+    font-family: var(--font-title);
+    font-size: 13px;
+}
+
+.gift-object {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+
+    transition: opacity .4s ease, transform .4s ease;
+}
+
+.gift-box {
+    position: relative;
+    width: 145px;
+    height: 135px;
+}
+
+.gift-box-body {
+    position: absolute;
+    bottom: 0;
+    width: 145px;
+    height: 105px;
+
+    border-radius: 4px 4px 9px 9px;
+    background: linear-gradient(135deg, #b85050, #8e3535);
+
+    box-shadow: 0 12px 22px rgba(75, 29, 29, .2);
+}
+
+.gift-box-lid {
+    position: absolute;
+    top: 20px;
+    left: -7px;
+
+    width: 159px;
+    height: 27px;
+
+    border-radius: 4px;
+    background: linear-gradient(135deg, #d36c61, #a63d3d);
+    box-shadow: 0 4px 8px rgba(0,0,0,.12);
+}
+
+.gift-ribbon-vertical {
+    position: absolute;
+    top: 20px;
+    left: 60px;
+
+    width: 25px;
+    height: 115px;
+
+    background: #e8c47b;
+}
+
+.gift-ribbon-horizontal {
+    position: absolute;
+    top: 20px;
+    width: 145px;
+    height: 27px;
+    background: #e8c47b;
+}
+
+.gift-bow {
+    position: absolute;
+    top: -2px;
+    left: 55px;
+    display: flex;
+}
+
+.gift-bow span {
+    width: 23px;
+    height: 20px;
+    border: 5px solid #e8c47b;
+    border-radius: 50% 50% 0 50%;
+}
+
+.gift-bow span:last-child {
+    transform: scaleX(-1);
+}
+
+.gift-locked {
+    opacity: .7;
+}
+
+.gift-object p {
+    color: var(--brown);
+    font-family: var(--font-title);
+    font-size: 15px;
+}
+
+/* CARTA */
+
+.modal-overlay {
+    position: fixed;
+    z-index: 100;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(24, 28, 24, .65);
+    backdrop-filter: blur(5px);
+}
+
+.letter-paper {
+    position: relative;
+    width: min(520px, 100%);
+    max-height: 85vh;
+    overflow-y: auto;
+
+    padding: 42px;
+
+    background:
+        repeating-linear-gradient(
+            transparent,
+            transparent 31px,
+            rgba(174, 146, 105, .14) 32px
+        ),
+        #fff9e9;
+
+    border: 1px solid #dfc99e;
+    box-shadow: 0 25px 80px rgba(0,0,0,.3);
+
+    animation: modal-appear .4s ease;
+}
+
+.letter-paper-inner {
+    max-width: 420px;
+    margin: auto;
+}
+
+.letter-date {
+    margin-bottom: 25px;
+    color: #9a8567;
+    font-size: 11px;
+    text-align: center;
+    letter-spacing: 1px;
+}
+
+.letter-paper h2 {
+    margin-bottom: 25px;
+    color: #714b3a;
+    font-family: var(--font-title);
+    font-size: 28px;
+    text-align: center;
+}
+
+.letter-paper h2 span {
+    color: var(--red);
+}
+
+.letter-paper-inner > p:not(.letter-date) {
+    margin: 17px 0;
+    color: #6a5947;
+    font-family: var(--font-title);
+    font-size: 15px;
+    line-height: 2;
+}
+
+.letter-signature {
+    margin-top: 30px !important;
+    color: var(--red) !important;
+    text-align: right;
+    font-style: italic;
+}
+
+.modal-close {
+    position: absolute;
+    top: 13px;
+    right: 15px;
+
+    display: grid;
+    place-items: center;
+
+    width: 35px;
+    height: 35px;
+
+    border-radius: 50%;
+    background: #f3eee7;
+    color: var(--text);
+
+    font-size: 23px;
+    line-height: 1;
+
+    transition: background var(--transition);
+}
+
+.modal-close:hover {
+    background: #e8dcd0;
+}
+
+/* ============================================================
+   8. HUEVO
+============================================================ */
+
+.screen-egg {
+    background:
+        radial-gradient(circle at center, #fffaf0, transparent 65%),
+        linear-gradient(135deg, #e9e1d3, #d9d1c0);
+}
+
+.egg-scene {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 100%;
+    padding: 25px;
+    text-align: center;
+}
+
+.egg-scene h2 {
+    margin: 13px 0;
+    color: var(--green-dark);
+    font-family: var(--font-title);
+    font-size: clamp(28px, 5vw, 42px);
+}
+
+.egg-scene > p:not(.eyebrow) {
+    color: var(--text-soft);
+    font-size: 13px;
+}
+
+.egg-model-button {
+    position: relative;
+
+    width: min(320px, 75vw);
+    height: min(340px, 45vh);
+    margin: 25px 0;
+
+    overflow: visible;
+    background: transparent;
+}
+
+.model-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 100%;
+}
+
+.model-container canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    outline: none;
+}
+
+.model-loading {
+    color: var(--text-soft);
+    font-size: 12px;
+    text-align: center;
+}
+
+.egg-crack-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.egg-crack {
+    position: absolute;
+    width: 2px;
+    height: 35px;
+    background: rgba(100, 75, 47, .8);
+    opacity: 0;
+}
+
+.egg-crack-1 {
+    top: 35%;
+    left: 46%;
+    transform: rotate(30deg);
+}
+
+.egg-crack-2 {
+    top: 45%;
+    left: 52%;
+    transform: rotate(-35deg);
+}
+
+.egg-crack-3 {
+    top: 54%;
+    left: 45%;
+    transform: rotate(25deg);
+}
+
+.egg-crack-4 {
+    top: 61%;
+    left: 53%;
+    transform: rotate(-25deg);
+}
+
+.egg-progress {
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+/* ============================================================
+   9. NOMBRE DEL GATO
+============================================================ */
+
+.screen-cat-name {
+    background: linear-gradient(135deg, #e8eddf, #d5dfd0);
+}
+
+.cat-name-card {
+    width: min(440px, calc(100% - 32px));
+    padding: 30px;
+
+    border-radius: 28px;
+    background: var(--paper);
+    box-shadow: var(--shadow-strong);
+
+    text-align: center;
+}
+
+.newborn-cat-preview {
+    width: 190px;
+    height: 185px;
+    margin: 0 auto 10px;
+}
+
+.cat-name-card h2 {
+    margin: 12px 0;
+    color: var(--green-dark);
+    font-family: var(--font-title);
+    font-size: 29px;
+}
+
+.cat-name-card > p:not(.eyebrow) {
+    margin-bottom: 25px;
+    color: var(--text-soft);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* ============================================================
+   10. PANTALLA PRINCIPAL DEL JUEGO
+============================================================ */
+
+.screen-game {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+
+    background: #eae4d9;
+}
+
+/* ============================================================
+   11. BARRA SUPERIOR
+============================================================ */
+
+.game-topbar {
+    position: relative;
+    z-index: 20;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    min-height: 65px;
+    padding: 10px 22px;
+
+    background: rgba(255, 253, 248, .97);
+    border-bottom: 1px solid #e6ded2;
+
+    box-shadow: 0 3px 12px rgba(47, 39, 30, .05);
+}
+
+.player-chip {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    color: var(--green-dark);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.player-avatar {
+    display: grid;
+    place-items: center;
+
+    width: 34px;
+    height: 34px;
+
+    border-radius: 50%;
+    background: #e9eee5;
+    font-size: 17px;
+}
+
+.topbar-stats {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.money-display,
+.level-display {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    color: var(--text);
+    font-size: 12px;
+}
+
+.money-display strong {
+    color: #97723a;
+    font-size: 13px;
+}
+
+.level-display {
+    color: var(--text-soft);
+}
+
+.level-display strong {
+    color: var(--green);
+}
+
+#hud-xp {
+    color: #9c8b71;
+    font-size: 10px;
+}
+
+.topbar-icon-button {
+    position: relative;
+
+    display: grid;
+    place-items: center;
+
+    width: 42px;
+    height: 42px;
+
+    border-radius: 13px;
+    background: #edf1e9;
+
+    font-size: 22px;
+
+    transition: transform var(--transition), background var(--transition);
+}
+
+.topbar-icon-button:hover {
+    background: #dfe8dc;
+    transform: translateY(-2px);
+}
+
+/* ============================================================
+   12. NOTIFICACIONES
+============================================================ */
+
+.notification-dot {
+    position: absolute;
+    top: 3px;
+    right: 3px;
+
+    width: 9px;
+    height: 9px;
+
+    border: 2px solid white;
+    border-radius: 50%;
+    background: #d94d4d;
+}
+
+.notification-dot.hidden {
+    display: none;
+}
+
+/* ============================================================
+   13. NECESIDADES
+============================================================ */
+
+.needs-panel {
+    position: relative;
+    z-index: 10;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+
+    min-height: 65px;
+    padding: 9px 18px;
+
+    background: rgba(255, 253, 249, .93);
+    border-bottom: 1px solid #e9e1d7;
+}
+
+.need-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    width: min(190px, 29%);
+}
+
+.need-icon {
+    font-size: 20px;
+}
+
+.need-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.need-info > span {
+    display: block;
+    margin-bottom: 5px;
+
+    color: #766c61;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.need-track {
+    width: 100%;
+    height: 7px;
+    overflow: hidden;
+
+    border-radius: 999px;
+    background: #e9e3d9;
+}
+
+.need-fill {
+    width: 100%;
+    height: 100%;
+
+    border-radius: inherit;
+    background: linear-gradient(90deg, #769e7b, #9bbd8b);
+
+    transition: width .5s ease, background .3s ease;
+}
+
+.need-item[data-need="hunger"] .need-fill {
+    background: linear-gradient(90deg, #d8a65d, #edc77b);
+}
+
+.need-item[data-need="hygiene"] .need-fill {
+    background: linear-gradient(90deg, #70a9b2, #a0d3d3);
+}
+
+.need-item[data-need="sleep"] .need-fill {
+    background: linear-gradient(90deg, #8179a9, #aaa4d1);
+}
+
+/* ============================================================
+   14. INFORMACIÓN DEL GATO
+============================================================ */
+
+.cat-status-line {
+    position: relative;
+    z-index: 5;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+
+    min-height: 34px;
+    padding: 5px 12px;
+
+    background: rgba(255, 253, 249, .82);
+    color: #8c7d6e;
+
+    font-size: 10px;
+}
+
+#hud-cat-name {
+    color: var(--green-dark);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+/* ============================================================
+   15. ESCENARIO DEL JUEGO
+============================================================ */
+
+.world-container {
+    position: relative;
+    flex: 1 1 0;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+
+    overflow: hidden;
+    isolation: isolate;
+
+    background: #d9dfd3;
+}
+
+.game-scene {
+    position: absolute;
+    inset: 0;
+
+    display: none;
+
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+
+    background: #e6e2d8;
+}
+
+.game-scene.active {
+    display: block;
+}
+
+.scene-background {
+    position: absolute;
+    inset: 0;
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    /* Rellena todo el escenario, incluso los laterales. */
+    object-fit: fill;
+    object-position: center center;
+
+    pointer-events: none;
+    user-select: none;
+}
+
+/* ============================================================
+   16. ESCENARIO PRINCIPAL
+============================================================ */
+
+#scene-home {
+    background:
+        linear-gradient(180deg, #e8ece4 0%, #e3e4d8 75%, #c6bba5 100%);
+}
+
+.home-placeholder {
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(180deg, transparent 72%, rgba(102, 80, 58, .13) 72%),
+        linear-gradient(90deg, rgba(255,255,255,.13), transparent);
+}
+
+.home-window {
+    position: absolute;
+    top: 9%;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: min(210px, 38vw);
+    height: min(170px, 22vh);
+
+    border: 12px solid #8a745d;
+    border-radius: 8px;
+
+    background:
+        linear-gradient(90deg, transparent 48%, #8a745d 49%, #8a745d 52%, transparent 53%),
+        linear-gradient(180deg, transparent 48%, #8a745d 49%, #8a745d 52%, transparent 53%),
+        linear-gradient(135deg, #c9e0df, #f5e8c8);
+
+    box-shadow: 0 10px 25px rgba(62, 49, 35, .13);
+}
+
+.home-plant {
+    position: absolute;
+    right: 9%;
+    bottom: 13%;
+    font-size: clamp(35px, 6vw, 65px);
+}
+
+.scene-hint {
+    position: absolute;
+    top: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: max-content;
+    max-width: 90%;
+    padding: 9px 16px;
+
+    border: 1px solid rgba(255,255,255,.55);
+    border-radius: 999px;
+
+    background: rgba(255, 253, 249, .85);
+    color: var(--green-dark);
+
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* ============================================================
+   17. MUEBLES INTERACTIVOS
+============================================================ */
+
+.furniture-hitbox {
+    position: absolute;
+    z-index: 3;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: transparent;
+    border: 2px solid transparent;
+
+    transition:
+        transform .2s ease,
+        border-color .2s ease,
+        filter .2s ease;
+}
+
+.furniture-hitbox img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+
+    pointer-events: none;
+    user-select: none;
+}
+
+.furniture-hitbox:hover {
+    border-color: rgba(234, 213, 164, .85);
+    filter: drop-shadow(0 5px 8px rgba(0,0,0,.13));
+    transform: translateY(-3px);
+}
+
+.furniture-hitbox:active {
+    transform: scale(.97);
+}
+
+.furniture-refrigerator {
+    top: 15%;
+    left: 4%;
+    width: 25%;
+    height: 72%;
+}
+
+.furniture-counter {
+    top: 33%;
+    right: 5%;
+    width: 43%;
+    height: 53%;
+}
+
+.furniture-bathtub {
+    bottom: 10%;
+    left: 5%;
+    width: 48%;
+    height: 65%;
+}
+
+.furniture-litter {
+    bottom: 9%;
+    right: 6%;
+    width: 34%;
+    height: 42%;
+}
+
+.furniture-bed {
+    bottom: 8%;
+    left: 5%;
+    width: 62%;
+    height: 64%;
+}
+
+.furniture-wardrobe {
+    top: 6%;
+    right: 5%;
+    width: 28%;
+    height: 82%;
+}
+
+/* ============================================================
+   18. MODELO 3D DEL GATO
+============================================================ */
+
+.cat-stage {
+    position: absolute;
+    z-index: 8;
+
+    left: 50%;
+    bottom: 3%;
+
+    width: min(330px, 43vw);
+    height: min(390px, 65%);
+
+    transform: translateX(-50%);
+
+    pointer-events: none;
+}
+
+.cat-model-container {
+    width: 100%;
+    height: 100%;
+
+    overflow: visible;
+}
+
+.cat-model-container canvas {
+    pointer-events: auto;
+}
+
+.cat-action-indicator {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: max-content;
+    max-width: 90%;
+
+    padding: 8px 14px;
+
+    border-radius: 999px;
+    background: rgba(255, 253, 249, .94);
+    color: var(--green-dark);
+
+    font-size: 11px;
+    font-weight: 700;
+
+    opacity: 0;
+    transition: opacity .25s ease;
+}
+
+.cat-action-indicator:not(:empty) {
+    opacity: 1;
+}
+
+/* ============================================================
+   19. PASEOS
+============================================================ */
+
+.scene-walk {
+    background: #dce6d8;
+}
+
+.walk-home-button,
+.walk-next-button {
+    position: absolute;
+    z-index: 10;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid rgba(255,255,255,.65);
+    background: rgba(255, 253, 249, .91);
+    color: var(--green-dark);
+
+    box-shadow: 0 5px 15px rgba(0,0,0,.13);
+    transition: transform var(--transition);
+}
+
+.walk-home-button {
+    top: 18px;
+    left: 18px;
+
+    min-height: 40px;
+    padding: 0 17px;
+
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.walk-next-button {
+    top: 50%;
+    right: 18px;
+    transform: translateY(-50%);
+
+    width: 45px;
+    height: 45px;
+
+    border-radius: 50%;
+    font-size: 22px;
+}
+
+.walk-home-button:hover,
+.walk-next-button:hover {
+    transform: translateY(-3px);
+}
+
+.walk-next-button:hover {
+    transform: translateY(calc(-50% - 3px));
+}
+
+.walk-cat-anchor {
+    position: absolute;
+    left: 50%;
+    bottom: 8%;
+    width: 200px;
+    height: 250px;
+    transform: translateX(-50%);
+}
+
+/* ============================================================
+   20. NAVEGACIÓN INFERIOR
+============================================================ */
+
+.main-navigation {
+    position: relative;
+    z-index: 20;
+
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    gap: 10px;
+
+    min-height: 76px;
+    padding: 9px 15px;
+
+    background: rgba(255, 253, 249, .98);
+    border-top: 1px solid #e8dfd3;
+
+    box-shadow: 0 -5px 18px rgba(45, 37, 28, .05);
+}
+
+.nav-button {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+
+    flex: 1;
+    max-width: 120px;
+
+    border-radius: 14px;
+    background: transparent;
+    color: #887c70;
+
+    font-size: 10px;
+    font-weight: 600;
+
+    transition: background var(--transition), color var(--transition);
+}
+
+.nav-button:hover {
+    background: #f1f2e9;
+    color: var(--green);
+}
+
+.nav-icon {
+    font-size: 22px;
+    line-height: 1;
+}
+
+.nav-more-button .nav-icon {
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.more-menu {
+    position: absolute;
+    z-index: 50;
+
+    right: 16px;
+    bottom: 85px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    width: 205px;
+    padding: 9px;
+
+    border: 1px solid #e9dfd2;
+    border-radius: 18px;
+
+    background: var(--paper);
+    box-shadow: var(--shadow-strong);
+
+    animation: modal-appear .2s ease;
+}
+
+.more-menu button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 13px;
+
+    border-radius: 10px;
+    background: transparent;
+    color: var(--text);
+
+    font-size: 12px;
+    font-weight: 600;
+    text-align: left;
+}
+
+.more-menu button:hover {
+    background: #f1f2e9;
+}
+
+/* ============================================================
+   21. BLOQUEO DE ACCIONES
+============================================================ */
+
+.action-lock-overlay {
+    position: absolute;
+    z-index: 30;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(40, 43, 35, .18);
+    backdrop-filter: blur(2px);
+}
+
+.action-lock-card {
+    width: min(290px, calc(100% - 35px));
+    padding: 24px;
+
+    border: 1px solid #eee1c9;
+    border-radius: 20px;
+
+    background: var(--paper);
+    box-shadow: var(--shadow);
+
+    text-align: center;
+}
+
+.action-lock-card > span {
+    display: block;
+    margin-bottom: 12px;
+    font-size: 32px;
+}
+
+.action-lock-card p {
+    color: var(--green-dark);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.action-lock-progress {
+    width: 100%;
+    height: 6px;
+    margin-top: 17px;
+
+    overflow: hidden;
+    border-radius: 999px;
+    background: #e9e3d9;
+}
+
+#action-lock-progress-fill {
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--green-light);
+}
+
+/* ============================================================
+   22. TELÉFONO REALISTA
+============================================================ */
+
+.overlay-screen {
+    position: fixed;
+    z-index: 80;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 18px;
+
+    background: rgba(20, 25, 22, .64);
+    backdrop-filter: blur(7px);
+
+    animation: fade-in .25s ease;
+}
+
+/*
+   El teléfono tiene un marco exterior oscuro,
+   bordes redondeados, bisel y sombra.
+*/
+
+.phone-shell {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    width: min(390px, 94vw);
+    height: min(780px, 91vh);
+
+    padding: 11px;
+
+    overflow: hidden;
+
+    border: 2px solid #424242;
+    border-radius: 43px;
+
+    background:
+        linear-gradient(135deg, #555, #171717 25%, #292929 75%, #555);
+
+    box-shadow:
+        0 35px 90px rgba(0,0,0,.48),
+        0 8px 20px rgba(0,0,0,.25),
+        inset 0 0 0 2px rgba(255,255,255,.09);
+
+    animation: phone-appear .45s cubic-bezier(.2,.8,.2,1);
+}
+
+/* Pantalla interior */
+
+.phone-shell::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    inset: 8px;
+
+    border-radius: 34px;
+    background: #f8f5ef;
+    pointer-events: none;
+}
+
+/* Cámara / isla frontal */
+
+.phone-notch {
+    position: absolute;
+    z-index: 20;
+
+    top: 11px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 115px;
+    height: 27px;
+
+    border-radius: 0 0 17px 17px;
+    background: #111;
+
+    box-shadow: inset 0 -2px 3px rgba(255,255,255,.08);
+}
+
+.phone-notch::before {
+    content: "";
+    position: absolute;
+    top: 8px;
+    left: 19px;
+
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+    background: #273c50;
+    box-shadow: inset 0 0 3px #6c9ab2;
+}
+
+.phone-notch::after {
+    content: "";
+    position: absolute;
+    top: 10px;
+    right: 18px;
+
+    width: 28px;
+    height: 4px;
+
+    border-radius: 99px;
+    background: #292929;
+}
+
+/* Páginas interiores */
+
+.phone-page,
+.phone-header {
+    position: relative;
+    z-index: 2;
+}
+
+.phone-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    flex-shrink: 0;
+
+    min-height: 85px;
+    padding: 32px 17px 12px;
+}
+
+.phone-small-label {
+    margin-bottom: 3px;
+
+    color: #9b8e7d;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.phone-header h2 {
+    color: var(--green-dark);
+    font-family: var(--font-title);
+    font-size: 23px;
+}
+
+.phone-header .modal-close {
+    position: relative;
+    top: auto;
+    right: auto;
+
+    width: 32px;
+    height: 32px;
+
+    background: #eee9e0;
+    font-size: 20px;
+}
+
+.phone-page {
+    display: none;
+    flex: 1;
+    min-height: 0;
+
+    padding: 12px 16px 20px;
+
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #d5cbbb transparent;
+}
+
+.phone-page.active {
+    display: block;
+}
+
+.phone-page::-webkit-scrollbar {
+    width: 4px;
+}
+
+.phone-page::-webkit-scrollbar-thumb {
+    border-radius: 99px;
+    background: #d5cbbb;
+}
+
+/* Barra inferior del teléfono */
+
+.phone-shell::after {
+    content: "";
+    position: absolute;
+    z-index: 20;
+
+    bottom: 13px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 105px;
+    height: 4px;
+
+    border-radius: 999px;
+    background: #373737;
+}
+
+/* Reloj */
+
+.phone-clock {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    margin: 13px 0 28px;
+    padding: 21px;
+
+    border: 1px solid #e8dfd2;
+    border-radius: 20px;
+
+    background:
+        linear-gradient(135deg, #f4eee2, #e9e7d9);
+}
+
+.phone-clock strong {
+    color: var(--green-dark);
+    font-family: var(--font-title);
+    font-size: 37px;
+    font-weight: 600;
+}
+
+.phone-clock span {
+    color: #877b6d;
+    font-size: 11px;
+}
+
+/* Aplicaciones */
+
+.phone-app-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 19px 10px;
+}
+
+.phone-app {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+
+    min-width: 0;
+    padding: 4px;
+
+    background: transparent;
+    color: #655d53;
+
+    font-size: 10px;
+    font-weight: 600;
+    text-align: center;
+    line-height: 1.4;
+}
+
+.phone-app:hover .phone-app-icon {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 15px rgba(0,0,0,.1);
+}
+
+.phone-app-icon {
+    display: grid;
+    place-items: center;
+
+    width: 57px;
+    height: 57px;
+
+    border-radius: 17px;
+
+    font-size: 26px;
+
+    box-shadow:
+        0 3px 8px rgba(0,0,0,.08),
+        inset 0 1px 1px rgba(255,255,255,.75);
+
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.app-shop {
+    background: linear-gradient(145deg, #f6d7bc, #edb58d);
+}
+
+.app-messages {
+    background: linear-gradient(145deg, #cde5cf, #9dc8a5);
+}
+
+.app-weather {
+    background: linear-gradient(145deg, #d9e6f4, #adc8e3);
+}
+
+.phone-bottom-note {
+    margin-top: 35px;
+    color: #b2a18d;
+    font-family: var(--font-title);
+    font-size: 12px;
+    font-style: italic;
+    text-align: center;
+}
+
+/* ============================================================
+   23. PÁGINAS DEL TELÉFONO
+============================================================ */
+
+.phone-back-button {
+    margin-bottom: 20px;
+    padding: 9px 13px;
+
+    border-radius: 999px;
+    background: #ecefe7;
+    color: var(--green);
+
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.phone-page h3 {
+    margin-bottom: 7px;
+    color: var(--green-dark);
+    font-family: var(--font-title);
+    font-size: 25px;
+}
+
+.phone-page-description {
+    margin-bottom: 20px;
+    color: var(--text-soft);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* ============================================================
+   24. TIENDA
+============================================================ */
+
+.shop-category-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin: 20px 0;
+}
+
+.shop-category {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+
+    min-width: 0;
+    padding: 14px 5px;
+
+    border: 1px solid #e8e1d6;
+    border-radius: 15px;
+
+    background: #fffdf8;
+    color: var(--text);
+
+    font-size: 9px;
+    line-height: 1.4;
+
+    transition: background var(--transition), transform var(--transition);
+}
+
+.shop-category span {
+    font-size: 23px;
+}
+
+.shop-category:hover {
+    background: #edf1e9;
+    transform: translateY(-2px);
+}
+
+.shop-products {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.shop-product {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 12px;
+
+    border: 1px solid #e9e1d6;
+    border-radius: 14px;
+
+    background: #fff;
+}
+
+.shop-product-icon {
+    display: grid;
+    place-items: center;
+
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+
+    border-radius: 12px;
+    background: #f2eee5;
+
+    font-size: 22px;
+}
+
+.shop-product-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.shop-product-info strong {
+    display: block;
+    color: var(--text);
+    font-size: 11px;
+}
+
+.shop-product-info small {
+    display: block;
+    margin-top: 4px;
+    color: #9b8d7d;
+    font-size: 9px;
+}
+
+.shop-product-buy {
+    padding: 9px 11px;
+
+    border-radius: 999px;
+    background: var(--green);
+    color: white;
+
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.shop-product-buy:hover {
+    background: var(--green-dark);
+}
+
+.empty-state {
+    padding: 25px 12px;
+    color: #a09587;
+    font-size: 11px;
+    line-height: 1.7;
+    text-align: center;
+}
+
+/* ============================================================
+   25. MENSAJES
+============================================================ */
+
+.messages-contact-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin: 10px 0 18px;
+    padding-bottom: 16px;
+
+    border-bottom: 1px solid #e9e2d8;
+}
+
+.contact-avatar {
+    display: grid;
+    place-items: center;
+
+    width: 42px;
+    height: 42px;
+
+    border-radius: 50%;
+    background: #e6d9c9;
+    color: var(--green-dark);
+
+    font-family: var(--font-title);
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.contact-name-wrap {
+    flex: 1;
+}
+
+.contact-name-wrap h3 {
+    margin: 0;
+    font-family: var(--font-main);
+    font-size: 13px;
+}
+
+.contact-name-wrap span {
+    color: #a09587;
+    font-size: 9px;
+}
+
+.edit-contact-button {
+    width: 32px;
+    height: 32px;
+
+    border-radius: 50%;
+    background: #f1ede6;
+    color: #857766;
+}
+
+.contact-name-editor {
+    padding: 12px;
+    margin-bottom: 14px;
+
+    border-radius: 13px;
+    background: #f0eee7;
+}
+
+.contact-name-editor label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text-soft);
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.inline-form {
+    display: flex;
+    gap: 7px;
+}
+
+.inline-form input {
+    flex: 1;
+    min-width: 0;
+    height: 35px;
+    padding: 0 9px;
+
+    border: 1px solid #e2d8ca;
+    border-radius: 8px;
+    background: white;
+
+    font-size: 11px;
+}
+
+.inline-form button {
+    padding: 0 12px;
+    border-radius: 8px;
+    background: var(--green);
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.message-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 15px;
+
+    border-bottom: 1px solid #e9e1d6;
+}
+
+.message-tab {
+    position: relative;
+    padding: 11px 13px;
+
+    background: transparent;
+    color: #978b7c;
+
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.message-tab.active {
+    color: var(--green);
+}
+
+.message-tab.active::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    left: 10%;
+    width: 80%;
+    height: 2px;
+    border-radius: 99px;
+    background: var(--green);
+}
+
+.message-content {
+    display: none;
+}
+
+.message-content.active {
+    display: block;
+}
+
+.notification-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    padding: 13px;
+    margin-bottom: 9px;
+
+    border: 1px solid #eadfca;
+    border-radius: 14px;
+
+    background: #fffaf0;
+}
+
+.notification-card-icon {
+    font-size: 23px;
+}
+
+.notification-card > div {
+    flex: 1;
+    min-width: 0;
+}
+
+.notification-card strong {
+    color: var(--green-dark);
+    font-size: 11px;
+}
+
+.notification-card p {
+    margin: 5px 0;
+    color: #82766a;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.notification-card small {
+    color: #ad9b82;
+    font-size: 9px;
+}
+
+.notification-card button {
+    width: 24px;
+    height: 24px;
+
+    border-radius: 50%;
+    background: #e5eddf;
+    color: var(--green);
+
+    font-size: 11px;
+}
+
+.notification-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.chat-messages-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    min-height: 190px;
+    padding: 12px 2px;
+}
+
+.chat-message {
+    max-width: 85%;
+    padding: 11px 13px;
+
+    border-radius: 15px;
+
+    color: #5b5349;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.chat-message.received {
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+    background: #ece8df;
+}
+
+.chat-message.sent {
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+    background: #dce9d9;
+}
+
+.chat-message small {
+    display: block;
+    margin-top: 5px;
+    color: #9b9081;
+    font-size: 8px;
+}
+
+/* ============================================================
+   26. CLIMA
+============================================================ */
+
+.weather-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 11px;
+
+    padding: 28px 18px;
+    margin: 20px 0;
+
+    border: 1px solid #e3e0d2;
+    border-radius: 22px;
+
+    background: linear-gradient(145deg, #eaf0e8, #dbe8e6);
+    text-align: center;
+}
+
+.weather-card > span:first-child {
+    font-size: 52px;
+}
+
+.weather-card strong {
+    color: var(--green-dark);
+    font-family: var(--font-title);
+    font-size: 24px;
+}
+
+.weather-card > span:nth-child(3) {
+    color: #a58b5f;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.weather-card p {
+    color: #75847a;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* ============================================================
+   27. ARMARIO
+============================================================ */
+
+.game-modal {
+    position: relative;
+
+    width: min(480px, 100%);
+    max-height: 88vh;
+
+    padding: 35px 27px;
+    overflow-y: auto;
+
+    border: 1px solid #e9dfd1;
+    border-radius: 25px;
+
+    background: var(--paper);
+    box-shadow: var(--shadow-strong);
+
+    animation: modal-appear .3s ease;
+}
+
+.game-modal h2 {
+    margin: 9px 0 20px;
+    color: var(--green-dark);
+    font-family: var(--font-title);
+    font-size: 28px;
+}
+
+.wardrobe-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.wardrobe-tab {
+    flex: 1;
+    padding: 11px;
+
+    border-radius: 10px;
+    background: #f0ece4;
+    color: #8a7d6e;
+
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.wardrobe-tab.active {
+    background: var(--green);
+    color: white;
+}
+
+.wardrobe-items {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.wardrobe-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+
+    padding: 13px 7px;
+
+    border: 1px solid #e9e1d6;
+    border-radius: 14px;
+
+    background: white;
+    color: var(--text);
+
+    font-size: 10px;
+}
+
+.wardrobe-item span {
+    font-size: 25px;
+}
+
+.wardrobe-item.selected {
+    border-color: var(--green-light);
+    background: #eef3ea;
+}
+
+.wardrobe-preview {
+    min-height: 50px;
+    margin-top: 20px;
+
+    border-radius: 12px;
+    background: #f2eee6;
+}
+
+/* ============================================================
+   28. SUMINISTROS
+============================================================ */
+
+.supplies-profile {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    padding: 14px;
+    margin: 20px 0;
+
+    border-radius: 16px;
+    background: #eff1e8;
+}
+
+.supplies-cat-avatar {
+    display: grid;
+    place-items: center;
+
+    width: 49px;
+    height: 49px;
+
+    border-radius: 50%;
+    background: white;
+    font-size: 25px;
+}
+
+.supplies-profile strong,
+.supplies-profile span {
+    display: block;
+}
+
+.supplies-profile strong {
+    color: var(--green-dark);
+    font-size: 13px;
+}
+
+.supplies-profile span {
+    margin-top: 4px;
+    color: #948879;
+    font-size: 10px;
+}
+
+.supplies-age-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+.supplies-age-grid > div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+
+    padding: 13px 5px;
+
+    border: 1px solid #e9e1d6;
+    border-radius: 13px;
+    background: white;
+    text-align: center;
+}
+
+.supplies-age-grid span {
+    color: #9a8e7e;
+    font-size: 9px;
+}
+
+.supplies-age-grid strong {
+    color: var(--green);
+    font-size: 14px;
+}
+
+.supplies-modal h3 {
+    margin: 20px 0 12px;
+    color: var(--green-dark);
+    font-size: 13px;
+}
+
+.supplies-inventory {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.inventory-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 12px 13px;
+
+    border-radius: 11px;
+    background: #f3f0e9;
+
+    color: #6f6559;
+    font-size: 11px;
+}
+
+.inventory-row strong {
+    color: var(--green);
+    font-size: 12px;
+}
+
+/* ============================================================
+   29. AVISOS Y GUARDADO
+============================================================ */
+
+.notice-modal {
+    width: min(360px, 100%);
+    text-align: center;
+}
+
+.notice-icon {
+    display: grid;
+    place-items: center;
+
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 18px;
+
+    border-radius: 50%;
+    background: #edf1e8;
+    color: var(--green);
+
+    font-size: 30px;
+}
+
+.notice-modal h2 {
+    margin-bottom: 12px;
+    font-size: 25px;
+}
+
+.notice-modal p {
+    margin-bottom: 22px;
+    color: var(--text-soft);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.notice-modal .primary-button {
+    width: 100%;
+}
+
+/* ============================================================
+   30. FIN DEL JUEGO
+============================================================ */
+
+.screen-game-over {
+    background:
+        radial-gradient(circle at center, #f6eee1, transparent 70%),
+        linear-gradient(135deg, #e0d8cc, #c7c0b3);
+}
+
+.game-over-card {
+    width: min(420px, calc(100% - 35px));
+    padding: 40px 30px;
+
+    border: 1px solid #e8d8c3;
+    border-radius: 26px;
+
+    background: var(--paper);
+    box-shadow: var(--shadow-strong);
+
+    text-align: center;
+}
+
+.game-over-icon {
+    margin-bottom: 20px;
+    font-size: 45px;
+}
+
+.game-over-card h2 {
+    margin: 13px 0;
+    color: var(--green-dark);
+    font-family: var(--font-title);
+    font-size: 29px;
+}
+
+.game-over-card p:not(.eyebrow) {
+    margin-bottom: 25px;
+    color: var(--text-soft);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* ============================================================
+   31. INTERACCIONES DE ACARICIAR
+============================================================ */
+
+.petting-interaction {
+    position: absolute;
+    z-index: 9;
+
+    left: 50%;
+    bottom: 4%;
+
+    width: min(300px, 40vw);
+    height: min(330px, 52%);
+
+    transform: translateX(-50%);
+
+    background: transparent;
+    pointer-events: none;
+}
+
+/* ============================================================
+   32. ANIMACIONES
+============================================================ */
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes intro-appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes modal-appear {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes floating {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-13px);
+    }
+}
+
+@keyframes phone-appear {
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(.93);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes gentle-pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.04);
+    }
+}
+
+/* ============================================================
+   33. RESPONSIVE - TABLETS
+============================================================ */
+
+@media (max-width: 900px) {
+    .game-topbar {
+        padding: 9px 15px;
+    }
+
+    .topbar-stats {
+        gap: 12px;
+    }
+
+    .needs-panel {
+        gap: 13px;
+    }
+
+    .need-item {
+        width: 31%;
+    }
+
+    .cat-stage {
+        width: min(300px, 45vw);
+        height: 60%;
+    }
+}
+
+/* ============================================================
+   34. RESPONSIVE - MÓVILES
+============================================================ */
+
+@media (max-width: 600px) {
+    body {
+        overflow: hidden;
+    }
+
+    .intro-card {
+        padding: 38px 24px 28px;
+    }
+
+    .intro-decoration {
+        font-size: 40px;
+    }
+
+    .game-topbar {
+        min-height: 58px;
+        padding: 8px 10px;
+        gap: 7px;
+    }
+
+    .player-chip {
+        gap: 6px;
+        font-size: 10px;
+    }
+
+    .player-avatar {
+        width: 29px;
+        height: 29px;
+        font-size: 14px;
+    }
+
+    .topbar-stats {
+        gap: 8px;
+    }
+
+    .money-display,
+    .level-display {
+        gap: 3px;
+        font-size: 10px;
+    }
+
+    .money-display strong {
+        font-size: 10px;
+    }
+
+    #hud-xp {
+        display: none;
+    }
+
+    .topbar-icon-button {
+        width: 36px;
+        height: 36px;
+        font-size: 19px;
+    }
+
+    .needs-panel {
+        min-height: 60px;
+        gap: 8px;
+        padding: 8px 9px;
+    }
+
+    .need-item {
+        width: 33.33%;
+        gap: 5px;
+    }
+
+    .need-icon {
+        font-size: 16px;
+    }
+
+    .need-info > span {
+        margin-bottom: 4px;
+        font-size: 9px;
+    }
+
+    .need-track {
+        height: 6px;
+    }
+
+    .cat-status-line {
+        min-height: 31px;
+        gap: 13px;
+        font-size: 8px;
+    }
+
+    #hud-cat-name {
+        font-size: 10px;
+    }
+
+        .world-container {
+        min-height: 0;
+        width: 100%;
+}
+
+.world-container::before {
+    content: "";
+    position: absolute;
+    inset: -18px;
+    z-index: 0;
+
+    background-image: var(--scene-backdrop-image);
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+
+    filter: blur(14px) brightness(.82);
+    transform: scale(1.04);
+    pointer-events: none;
+}
+
+/* Las habitaciones quedan por encima del fondo extendido */
+.game-scene {
+    z-index: 1;
+    background: transparent;
+}
+
+.scene-background {
+    z-index: 1;
+    object-fit: contain;
+    object-position: center bottom;
+}
+
+        min-height: 0;
+    }
+
+    .cat-stage {
+        bottom: 3%;
+        width: min(270px, 64vw);
+        height: 55%;
+    }
+
+    .main-navigation {
+        min-height: 68px;
+        gap: 3px;
+        padding: 7px 5px;
+    }
+
+    .nav-button {
+        font-size: 9px;
+    }
+
+    .nav-icon {
+        font-size: 20px;
+    }
+
+    .more-menu {
+        right: 8px;
+        bottom: 74px;
+    }
+
+    .furniture-refrigerator {
+        left: 1%;
+        width: 30%;
+    }
+
+    .furniture-counter {
+        right: 1%;
+        width: 48%;
+    }
+
+    .furniture-bathtub {
+        left: 1%;
+        width: 53%;
+    }
+
+    .furniture-litter {
+        right: 2%;
+        width: 39%;
+    }
+
+    .furniture-bed {
+        left: 1%;
+        width: 67%;
+    }
+
+    .furniture-wardrobe {
+        right: 1%;
+        width: 32%;
+    }
+
+    .tutorial-card {
+        padding: 30px 22px;
+    }
+
+    .letter-paper {
+        padding: 38px 24px;
+    }
+
+    .letter-paper h2 {
+        font-size: 24px;
+    }
+
+    .letter-paper-inner > p:not(.letter-date) {
+        font-size: 13px;
+    }
+
+    .game-modal {
+        padding: 33px 20px;
+    }
+
+    /* TELÉFONO EN MÓVIL */
+
+    .overlay-screen {
+        padding: 8px;
+    }
+
+    .phone-shell {
+        width: min(390px, 96vw);
+        height: min(780px, 94dvh);
+        padding: 9px;
+        border-radius: 38px;
+    }
+
+    .phone-shell::before {
+        inset: 6px;
+        border-radius: 30px;
+    }
+
+    .phone-notch {
+        top: 9px;
+        width: 105px;
+        height: 23px;
+    }
+
+    .phone-header {
+        min-height: 78px;
+        padding: 29px 14px 10px;
+    }
+
+    .phone-header h2 {
+        font-size: 21px;
+    }
+
+    .phone-page {
+        padding: 10px 13px 22px;
+    }
+
+    .phone-clock {
+        margin-top: 10px;
+    }
+
+    .phone-shell::after {
+        bottom: 11px;
+    }
+}
+
+/* ============================================================
+   35. MÓVILES PEQUEÑOS
+============================================================ */
+
+@media (max-width: 370px) {
+    .player-chip {
+        font-size: 9px;
+    }
+
+    .topbar-stats {
+        gap: 5px;
+    }
+
+    .money-display,
+    .level-display {
+        font-size: 9px;
+    }
+
+    .needs-panel {
+        gap: 5px;
+    }
+
+    .need-item {
+        gap: 3px;
+    }
+
+    .need-icon {
+        font-size: 14px;
+    }
+
+    .cat-status-line {
+        gap: 8px;
+    }
+
+    .phone-app-icon {
+        width: 49px;
+        height: 49px;
+        font-size: 23px;
+    }
+
+    .phone-app-grid {
+        gap: 15px 5px;
+    }
+}
+
+/* ============================================================
+   36. PANTALLAS BAJAS
+============================================================ */
+
+@media (max-height: 650px) {
+    .phone-shell {
+        height: 96vh;
+    }
+
+    .phone-clock {
+        margin: 5px 0 17px;
+        padding: 14px;
+    }
+
+    .phone-clock strong {
+        font-size: 29px;
+    }
+
+    .phone-app-grid {
+        gap: 12px 8px;
+    }
+
+    .phone-app-icon {
+        width: 47px;
+        height: 47px;
+    }
+
+    .cat-stage {
+        height: 48%;
+    }
+
+    .main-navigation {
+        min-height: 61px;
+    }
+
+    .needs-panel {
+        min-height: 53px;
+    }
+}
+
+/* ============================================================
+   37. ACCESIBILIDAD Y MOVIMIENTO REDUCIDO
+============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+/* ============================================================
+   FIN DEL CSS
+============================================================ */
+
+/* =========================================================
+   CORRECCIÓN DE PANTALLAS DE TUTORIAL
+========================================================= */
+
+.screen-phone-tutorial,
+.screen-game-tutorial {
+    align-items: center;
+    justify-content: center;
+}
+
+.tutorial-screen {
+    box-sizing: border-box;
+}
+
+/* Evita que la zona de caricias bloquee otros controles. */
+#petting-interaction {
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/* ============================================================
+   AJUSTES DE VISUALIZACIÓN DE LOS MODELOS 3D
+============================================================ */
+
+#egg-3d-container,
+#cat-3d-container,
+#newborn-cat-preview {
+    position: relative;
+    overflow: visible !important;
+    min-width: 0;
+}
+
+#egg-3d-container canvas,
+#cat-3d-container canvas,
+#newborn-cat-preview canvas {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* El escenario debe permitir que se vea el botón. */
+#cat-stage {
+    position: relative;
+    overflow: visible !important;
+}
+
+/* Botón de acariciar. */
+#pet-cat-button {
+    pointer-events: auto !important;
+    z-index: 9999 !important;
+}
+
+#pet-cat-button:disabled {
+    cursor: default;
+}
+
+
+/* ============================================================
+   AJUSTES PUNTUALES: BOTÓN DE ACARICIAR Y HUEVO
+============================================================ */
+
+/* El botón se coloca dentro de la pantalla del juego, no dentro
+   del escenario 3D que tiene overflow:hidden. */
+#screen-game {
+    position: absolute;
+}
+
+#pet-cat-button {
+    position: absolute !important;
+    left: 51.1% !important;
+    top: 88% !important;
+    z-index: 35 !important;
+    transform: translate(-50%, -50%);
+    pointer-events: auto !important;
+}
+
+/* El huevo procedural debe conservar el tamaño del contenedor. */
+#egg-3d-container {
+    isolation: isolate;
+}
+
+#egg-3d-container canvas {
+    position: relative;
+    z-index: 1;
+}
+
+#egg-crack-layer {
+    z-index: 2;
+}
